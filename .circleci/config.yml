@@ -11,6 +11,8 @@ workflows:
       - codacy/checkout_and_version
       - node/test:
           name: test
+          # mocha 10.2.0's yargs 16 crashes on Node 26, which the default "lts" image now uses
+          version: "24.24"
           requires:
             - codacy/checkout_and_version
       - codacy/shell:
